@@ -17,7 +17,7 @@ def get(url, params, headers=None):
     return r.json()
 
 def aq(path, **params):
-    return get(AQ + path, params, {"X-API-Key": os.environ["OPENAQ_API_KEY"]})["results"]
+    return get(AQ + path, params, {"X-API-Key": os.environ["OPENAQ_API_KEY"].strip()})["results"]
 
 def find_sensor(lat, lon):
     """PM2.5 sensor near the city that is still reporting and has the longest history."""
