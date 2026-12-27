@@ -23,7 +23,7 @@ for column, row in zip(st.columns(len(latest)), latest.itertuples()):
     column.caption(f"For {row.target_time:%d %b, %H:%M} IST")
 
 st.subheader("Forecast history")
-st.line_chart(df.pivot(index="target_time", columns="city", values="forecast"))
+st.line_chart(df, x="target_time", y="forecast", color="city")
 
 metrics = ROOT / "models" / "metrics.json"
 if metrics.exists():
