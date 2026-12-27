@@ -1,0 +1,7 @@
+pandas
+pyarrow
+requests
+python-dotenv
+lightgbm
+scikit-learn
+joblib
